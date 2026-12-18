@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.4.0",
+  "id": "lq:{{projectSlug}}:{{key}}",
+  "kind": "learning_question",
+  "kindLabel": "سؤال تعلّم",
+  "projectSlug": "{{projectSlug}}",
+  "domainIds": ["architecture"],
+  "confidence": "proposed",
+  "title": "{{title}}",
+  "summary": "سؤال مفتوح أو فجوة فهم متكررة تستحق التوثيق والمراجعة.",
+  "question": "{{title}}",
+  "contextNote": "السياق الذي ظهر فيه السؤال.",
+  "evidence": [],
+  "link": "project.html?project={{projectSlug}}#decisions",
+  "updated_at": "{{timestamp}}",
+  "revision": 1
+}

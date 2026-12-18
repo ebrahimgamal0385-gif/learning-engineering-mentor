@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>المشروع — موسوعة المعرفة الهندسية</title>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="project">
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى الرئيسي</a>
+  <div id="synthetic-banner" class="synthetic-banner"></div>
+  <header class="topbar" id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <nav class="breadcrumbs" id="breadcrumbs" aria-label="مسار التنقل"></nav>
+
+    <section class="project-hero" id="project-hero" aria-label="تعريف المشروع"></section>
+
+    <div class="project-tabs-wrap">
+      <div class="project-tabs" id="project-tabs" role="tablist" aria-label="أقسام المشروع"></div>
+    </div>
+
+    <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></section>
+    <section class="tab-panel" id="panel-knowledge" role="tabpanel" aria-labelledby="tab-knowledge" tabindex="0" hidden></section>
+
+    <section class="tab-panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" tabindex="0" hidden>
+      <h2 class="tab-heading">خريطة معرفة المشروع</h2>
+      <p class="tab-lead">خريطة المشروع بتبيّن العلاقات بين مكوناته وقراراته ومشكلاته داخل سياق المشروع نفسه. لو المشروع لسه مالوش خريطة موثقة، هتلاقي حالة صريحة بدل خريطة فاضية أو خريطة مشروع تاني.</p>
+      <div id="proj-graph-mount"></div>
+    </section>
+
+    <section class="tab-panel" id="panel-decisions" role="tabpanel" aria-labelledby="tab-decisions" tabindex="0" hidden></section>
+    <section class="tab-panel" id="panel-learning" role="tabpanel" aria-labelledby="tab-learning" tabindex="0" hidden></section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/vendor/d3.min.js"></script>
+  <script src="assets/data/encyclopedia-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/select.js"></script>
+  <script src="assets/js/graph-widget.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

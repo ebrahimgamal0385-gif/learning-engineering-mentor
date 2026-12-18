@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.4.0",
+  "id": "lp:{{key}}",
+  "conceptId": "{{conceptId}}",
+  "title": "{{title}}",
+  "projectSlug": "{{projectSlug}}",
+  "domainIds": ["architecture"],
+  "status": "introduced",
+  "agentAction": "تم تقديم العنصر في سياق المشروع.",
+  "userEvidence": null,
+  "reviewReason": null,
+  "lastPracticedAt": null,
+  "lastReviewedAt": null,
+  "link": "project.html?project={{projectSlug}}",
+  "history": [],
+  "updated_at": "{{timestamp}}",
+  "revision": 1
+}

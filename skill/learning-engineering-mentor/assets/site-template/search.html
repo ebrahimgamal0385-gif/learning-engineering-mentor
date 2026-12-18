@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>البحث الشامل — موسوعة المعرفة الهندسية</title>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="search">
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى الرئيسي</a>
+  <div id="synthetic-banner" class="synthetic-banner"></div>
+  <header class="topbar" id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <nav class="breadcrumbs" id="breadcrumbs" aria-label="مسار التنقل"></nav>
+
+    <section class="page-header">
+      <h1>البحث الشامل</h1>
+      <p class="reading-measure">بحث موحّد في الدروس والمفاهيم والقرارات عبر كل المشاريع + المكتبة المركزية. النتائج بتظهر وأنت بتكتب، والنطاق والفلاتر وحالة التجميع كلها محفوظة في الرابط عشان الرجوع بـ«رجوع» يرجع لنفس الحالة.</p>
+    </section>
+
+    <div class="schematic-note" role="note">
+      <span data-icon="info"></span>
+      <div><strong>نطاق البحث والفلاتر:</strong> البحث يغطي النطاق وشكل المحتوى والمجال ودرجة الثقة وحالة التعلّم — مع الحفاظ على اختيار «الكل» أو نطاق المشروع صراحةً في الرابط عند التحديث والرجوع.</div>
+    </div>
+
+    <form class="search-shell" id="search-form" role="search" aria-label="البحث الشامل">
+      <div class="search-main-row">
+        <div class="search-field">
+          <span data-icon="search"></span>
+          <input type="search" id="search-q" class="input input-search" placeholder="ابحث بالعربية أو الإنجليزية (مثل: API أو قرار أو درس)" aria-label="نص البحث" autocomplete="off">
+        </div>
+        <div class="scope-pick">
+          <span class="scope-label" id="search-scope-label">النطاق</span>
+          <div id="search-scope-mount"></div>
+        </div>
+      </div>
+
+      <details class="filters-details" id="search-filters">
+        <summary><span data-icon="swap"></span>فلاتر إضافية: الشكل، المجال، الثقة، حالة التعلم <span class="filter-count" id="search-filter-count" hidden>0</span></summary>
+        <div class="filters-grid">
+          <div class="filter-field">
+            <span class="filter-label" id="search-type-label">شكل المحتوى</span>
+            <div id="search-type-mount"></div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-label" id="search-domain-label">المجال</span>
+            <div id="search-domain-mount"></div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-label" id="search-confidence-label">درجة الثقة</span>
+            <div id="search-confidence-mount"></div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-label" id="search-learning-label">حالة التعلّم</span>
+            <div id="search-learning-mount"></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="active-filters" id="active-filters" aria-live="polite"></div>
+    </form>
+
+    <div class="results-toolbar">
+      <p class="results-count" id="search-count" role="status" aria-live="polite"></p>
+      <div class="group-pick">
+        <span class="scope-label" id="search-group-label">تجميع النتائج</span>
+        <div id="search-group-mount"></div>
+      </div>
+    </div>
+
+    <div id="search-results"></div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/data/encyclopedia-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/select.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.4.0",
+  "id": "ps:{{projectSlug}}:{{key}}",
+  "kind": "problem_solution",
+  "kindLabel": "مشكلة وحل",
+  "projectSlug": "{{projectSlug}}",
+  "domainIds": ["tooling"],
+  "confidence": "observed",
+  "title": "{{title}}",
+  "summary": "ملخص العَرَض والسبب الجذري والحل.",
+  "symptom": "",
+  "rootCause": "",
+  "solution": "",
+  "verification": "",
+  "evidence": [],
+  "link": "project.html?project={{projectSlug}}#decisions",
+  "updated_at": "{{timestamp}}",
+  "revision": 1
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.4.0",
+  "id": "lesson:{{projectSlug}}:{{key}}",
+  "slug": "{{key}}",
+  "projectSlug": "{{projectSlug}}",
+  "domainIds": ["architecture"],
+  "title": "{{title}}",
+  "englishTerm": "{{englishTerm}}",
+  "summary": "ملخص واضح للدرس بالعامية المصرية المهذبة.",
+  "confidence": "observed",
+  "whyItMatters": "ليه احتجنا نفهم المفهوم ده جوه المشروع؟",
+  "flow": [
+    { "label": "الخطوة 1", "sub": "Input", "tone": "neutral" },
+    { "label": "الخطوة 2", "sub": "Process", "tone": "teal" },
+    { "label": "الخطوة 3", "sub": "Output", "tone": "accent" }
+  ],
+  "prerequisites": [],
+  "quickView": {
+    "simpleDefinition": "تعريف بسيط ومباشر.",
+    "problemSolved": "المشكلة اللي بيحلها."
+  },
+  "practicalView": {
+    "whenToUse": [],
+    "whenNotToUse": [],
+    "simpleExample": null,
+    "agentChecklist": []
+  },
+  "deepView": {
+    "howItWorks": "",
+    "alternatives": "",
+    "verification": "",
+    "nextSteps": []
+  },
+  "reflection": null,
+  "evidence": [],
+  "limitations": [],
+  "updated_at": "{{timestamp}}",
+  "revision": 1
+}

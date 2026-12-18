@@ -1,0 +1,37 @@
+{
+  "description": "Non-chess test fixtures for Phase 0.4: 2 populated projects (inventory-api, edge-cache-worker) + 1 empty project (empty-starter).",
+  "projects": [
+    {
+      "slug": "inventory-api",
+      "name": "Inventory Ledger API",
+      "tagline": "خدمة مخزون بمعاملات آمنة ضد السباق",
+      "status": "active",
+      "joinedAt": "2026-02-10",
+      "color": "#2b615e",
+      "domains": "data,architecture,security",
+      "summary": "خدمة REST لإدارة حركة المخزون مع منع الخصم المزدوج عبر Optimistic Locking.",
+      "stack": "Go,PostgreSQL,REST"
+    },
+    {
+      "slug": "edge-cache-worker",
+      "name": "Edge Cache Router",
+      "tagline": "موزع كاش طرفي مع Stale-While-Revalidate",
+      "status": "paused",
+      "joinedAt": "2026-04-18",
+      "color": "#5a4a7a",
+      "domains": "architecture,tooling",
+      "summary": "تجربة لتسريع الاستجابة عبر خدمة الكاش الطرفي وتحديثه في الخلفية.",
+      "stack": "TypeScript,Cloudflare Workers"
+    },
+    {
+      "slug": "empty-starter",
+      "name": "Empty Starter Service",
+      "tagline": "مشروع فارغ لاختبار البداية النظيفة",
+      "status": "active",
+      "joinedAt": "2026-06-01",
+      "domains": "tooling",
+      "summary": "مشروع جديد لم تُوثق له دروس أو قرارات أو خرائط بعد.",
+      "stack": "Python"
+    }
+  ]
+}

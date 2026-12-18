@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://les.local/schemas/project.schema.json",
+  "title": "Project Record",
+  "type": "object",
+  "required": ["schema_version", "id", "slug", "name", "tagline", "status", "domainIds", "summary", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^0\\.4\\." },
+    "id": { "type": "string", "pattern": "^proj:[a-z0-9-]+$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "tagline": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["active", "paused", "completed"] },
+    "joinedAt": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "updated_at": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "color": { "type": ["string", "null"], "pattern": "^#[0-9a-fA-F]{6}$" },
+    "domainIds": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "summary": { "type": "string", "minLength": 1 },
+    "stack": { "type": "array", "items": { "type": "string" } },
+    "handover": {
+      "type": ["object", "null"],
+      "properties": {
+        "whereWeStopped": { "type": "string" },
+        "verifiedOutcomes": { "type": "array", "items": { "type": "string" } },
+        "incompleteWork": { "type": "array", "items": { "type": "string" } },
+        "nextStep": { "type": "string" }
+      }
+    },
+    "revision": { "type": "integer", "minimum": 1 }
+  }
+}

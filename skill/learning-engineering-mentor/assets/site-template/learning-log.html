@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>سجل التعلّم الشخصي — موسوعة المعرفة الهندسية</title>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="learning">
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى الرئيسي</a>
+  <div id="synthetic-banner" class="synthetic-banner"></div>
+  <header class="topbar" id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <nav class="breadcrumbs" id="breadcrumbs" aria-label="مسار التنقل"></nav>
+
+    <section class="page-header">
+      <h1>سجل التعلّم الشخصي</h1>
+      <p class="reading-measure">سجل تعلّمك متكوّن من تلات طبقات منفصلة مش بتتخلط مع بعض: <strong>خطة المتطلبات</strong>، و<strong>الحالة الحالية</strong>، و<strong>التاريخ الموثق</strong>. تنفيذ <bdi class="ltr-inline">AI Agent</bdi> للمهمة مش دليل إتقان؛ حالة «مُثبت الفهم» بتتطلب دليلًا مستقلًا منك. وفتح أي رابط أو قراءة شرح ما بيغيّرش حالتك.</p>
+    </section>
+
+    <div class="schematic-note" role="note">
+      <span data-icon="info"></span>
+      <div><strong>طبقات سجل التعلّم:</strong> <strong>خطة المتطلبات</strong> ← <strong>الحالة الحالية</strong> ← <strong>التاريخ الموثق</strong>. الحالة الحالية لا تُحوَّل إلى تاريخ، والعناصر بدون أحداث مسجلة يظهر أنها دون تاريخ مسجل.</div>
+    </div>
+
+    <div class="layers-strip" aria-label="طبقات سجل التعلّم">
+      <div class="layer-card is-plan" id="layers-plan">
+        <strong><span data-icon="target"></span>خطة المتطلبات (Plan)</strong>
+        المتطلبات السابقة والخطوات الجاية المخططة للدروس والمفاهيم. لما متطلب يفضل غير مُثبت، بيظهر في «أكمل من هنا» كخطوة مقترحة — الخطة مش حالة.
+      </div>
+      <div class="layer-card is-state" id="layers-state"></div>
+      <div class="layer-card is-history" id="layers-history"></div>
+    </div>
+
+    <section class="log-section" aria-labelledby="continue-heading" style="margin-top:var(--space-10);">
+      <div class="log-section-head">
+        <div>
+          <h2 id="continue-heading"><span data-icon="target"></span>أكمل من هنا</h2>
+          <p class="log-section-lead">أهم الخطوات اللي تستاهل تبدأ بيها دلوقتي — الترتيب بقواعد واضحة، وكل بطاقة بتقولك «ليه ده مهم دلوقتي؟». عند اختيار مشروع، يقتصر النطاق افتراضيًا على المشروع نفسه مع إمكانية التبديل لكل المشاريع.</p>
+        </div>
+        <div class="log-section-tools" id="suggest-tools"></div>
+      </div>
+      <p id="suggestions-note" class="small muted" style="margin:6px 0 0;"></p>
+      <p id="suggest-copy-status" role="status" aria-live="polite" class="small muted" style="margin:6px 0 0;"></p>
+      <div class="suggestions-grid" id="suggestions-grid"></div>
+    </section>
+
+    <section class="log-section" aria-labelledby="journey-heading">
+      <div class="log-section-head">
+        <div>
+          <h2 id="journey-heading"><span data-icon="branch"></span>رحلة فهمك</h2>
+          <p class="log-section-lead">خط زمني مبني على الأحداث الموثقة فعليًا في تاريخ سجل التعلّم فقط، ومجمّع باليوم: تقديم، مشاهدة، تطبيق، إثبات فهم، أو احتياج مراجعة. «يحتاج مراجعة» مش نهاية خطية — ممكن ترجع للمراجعة في أي وقت.</p>
+        </div>
+        <div class="log-section-tools" id="timeline-tools"></div>
+      </div>
+      <p id="timeline-count" class="small muted" role="status" aria-live="polite" style="margin:6px 0 0;"></p>
+      <div id="learning-timeline"></div>
+    </section>
+
+    <section class="log-section" aria-labelledby="explore-heading">
+      <div class="log-section-head">
+        <div>
+          <h2 id="explore-heading"><span data-icon="compass"></span>استكشف مفاهيمك</h2>
+          <p class="log-section-lead">كل عنصر في سجل تعلّمك بحالته الحالية وتاريخه ودليله وخطوته الجاية. الحالة الحالية والتاريخ في مكان واحد لكن مفصولين بصريًا ومفاهيميًا، والروابط هنا للاستكشاف مش لإثبات الإتقان.</p>
+        </div>
+      </div>
+      <div class="explore-filters" id="explore-tools" aria-label="تصفية المفاهيم"></div>
+      <p id="explore-note" class="small muted" role="status" aria-live="polite" style="margin:10px 0 0;"></p>
+      <p id="explore-copy-status" role="status" aria-live="polite" class="small muted" style="margin:6px 0 0;"></p>
+      <div class="concept-cards" id="explore-cards"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/data/encyclopedia-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/select.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

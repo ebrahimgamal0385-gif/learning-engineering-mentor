@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.4.0",
+  "id": "rev:{{projectSlug}}:{{key}}",
+  "kind": "review",
+  "kindLabel": "مراجعة مشروع",
+  "projectSlug": "{{projectSlug}}",
+  "domainIds": ["architecture"],
+  "confidence": "observed",
+  "date": "{{date}}",
+  "title": "{{title}}",
+  "summary": "ملخص مراجعة المشروع أو نقطة التوقف/الاكتمال.",
+  "dimensionsCovered": [],
+  "findings": [],
+  "strengths": [],
+  "gaps": [],
+  "nextActions": [],
+  "evidence": [],
+  "link": "project.html?project={{projectSlug}}#decisions",
+  "updated_at": "{{timestamp}}",
+  "revision": 1
+}

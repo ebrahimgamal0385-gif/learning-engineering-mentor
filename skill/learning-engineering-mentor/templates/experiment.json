@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.4.0",
+  "id": "exp:{{projectSlug}}:{{key}}",
+  "kind": "experiment",
+  "kindLabel": "تجربة",
+  "projectSlug": "{{projectSlug}}",
+  "domainIds": ["tooling"],
+  "confidence": "observed",
+  "title": "{{title}}",
+  "summary": "ملخص الفرضية ونتيجة التجربة والدرس المستفاد.",
+  "hypothesis": "الفرضية التي تم اختبارها.",
+  "outcome": "inconclusive",
+  "whatFailed": "",
+  "lessonLearned": "",
+  "verification": "",
+  "evidence": [],
+  "link": "project.html?project={{projectSlug}}#decisions",
+  "updated_at": "{{timestamp}}",
+  "revision": 1
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://les.local/schemas/learning-progress.schema.json",
+  "title": "Learning Progress Record",
+  "description": "Single source of truth for learning status per (conceptId, projectSlug).",
+  "type": "object",
+  "required": ["schema_version", "id", "conceptId", "title", "projectSlug", "domainIds", "status", "history", "updated_at"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^0\\.4\\." },
+    "id": { "type": "string", "pattern": "^lp:[a-z0-9-]+$" },
+    "conceptId": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "projectSlug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "domainIds": { "type": "array", "items": { "type": "string" } },
+    "status": { "type": "string", "enum": ["not-started", "introduced", "observed", "practiced", "demonstrated", "needs-review"] },
+    "agentAction": { "type": "string" },
+    "userEvidence": { "type": ["string", "null"] },
+    "reviewReason": { "type": ["string", "null"] },
+    "lastPracticedAt": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "lastReviewedAt": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "link": { "type": "string" },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["at", "type", "actor", "text"],
+        "properties": {
+          "at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "type": { "type": "string", "enum": ["introduced", "observed", "practiced", "demonstrated", "needs-review"] },
+          "actor": { "type": "string", "enum": ["agent", "user"] },
+          "text": { "type": "string", "minLength": 1 },
+          "evidence": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "updated_at": { "type": "string" },
+    "revision": { "type": "integer", "minimum": 1 }
+  }
+}

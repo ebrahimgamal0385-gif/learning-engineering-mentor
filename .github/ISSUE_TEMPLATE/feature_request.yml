@@ -1,0 +1,29 @@
+name: Feature request
+description: اقتراح ميزة أو تحسين
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: المشكلة / الحاجة
+      description: إيه المشكلة اللي الميزة دي بتحلها؟
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: الاقتراح
+      description: وصف مختصر للحل أو السلوك المطلوب.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: بدائل اتفكرت فيها
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: تأكيدات
+      options:
+        - label: الاقتراح متوافق مع مبادئ المشروع (صدق المعرفة، offline، بدون مراقبة خلفية، Python stdlib فقط)
+          required: true

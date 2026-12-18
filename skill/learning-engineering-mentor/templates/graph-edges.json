@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.4.0",
+  "projectSlug": "{{projectSlug}}",
+  "title": "خريطة معرفة المشروع ({{projectSlug}})",
+  "description": "تربط مكونات المشروع بالتقنيات والقرارات الهندسية والدروس.",
+  "nodes": [],
+  "edges": [],
+  "updated_at": "{{timestamp}}",
+  "revision": 1
+}

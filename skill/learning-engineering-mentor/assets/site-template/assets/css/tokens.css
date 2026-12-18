@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Phase 0.3.1 (Batch A) — Design tokens
+   Warm palette + Baloo Bhaijaan 2 kept from Phase 0.3 (see REFINEMENT_SPEC.md).
+   Radius scale is deliberately tiered: precision / controls / surfaces / stations / pills.
+   ========================================================================== */
+:root {
+  /* Surfaces & ink (warm, calm) */
+  --bg-canvas: #f5f1e8;
+  --bg-surface: #fbf9f4;
+  --bg-raised: #fffdf9;
+  --bg-subtle: #ece6da;
+  --bg-inset: #e4ddcf;
+  --border-hairline: #ddd5c7;
+  --border-strong: #c3b8a3;
+  --text-primary: #24211d;
+  --text-secondary: #4f4a42;
+  --text-muted: #675f54;
+
+  /* Action colours */
+  --accent-primary: #9a4e2a;
+  --accent-primary-hover: #7d3d1f;
+  --accent-primary-soft: #f5e6de;
+  --accent-ink: #fffdf9;
+  --accent-secondary: #2b615e;
+  --accent-secondary-soft: #e2eeed;
+
+  /* Status colours (independent from project identity colours) */
+  --status-verified: #1f5a3f;
+  --status-verified-bg: #e1efe7;
+  --status-warning: #7a4a0c;
+  --status-warning-bg: #f6ecd8;
+  --status-danger: #8f2b2b;
+  --status-danger-bg: #f7e3e3;
+  --status-info: #294f72;
+  --status-info-bg: #e3ecf4;
+  --status-neutral-bg: #ece6da;
+  --status-neutral: #4f4a42;
+
+  /* Project identity fallback palette (neutral-leaning, distinct from status hues) */
+  --project-fallback-1: #5c6b73;
+  --project-fallback-2: #7a5c3e;
+  --project-fallback-3: #3e6b5c;
+  --project-fallback-4: #6b4e7a;
+  --project-fallback-5: #44607a;
+  --project-fallback-6: #6a6a3a;
+
+  /* Typography (kept from 0.3) */
+  --font-sans: "Baloo Bhaijaan 2", Tahoma, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --text-xs: .8125rem;
+  --text-sm: .9375rem;
+  --text-base: 1.09375rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.35rem, 2.2vw, 1.75rem);
+  --text-2xl: clamp(1.8rem, 3.7vw, 3.25rem);
+  --leading-tight: 1.32;
+  --leading-snug: 1.55;
+  --leading-reading: 1.9;
+  --measure-reading: 68ch;
+  --container-max: 1240px;
+
+  /* Spacing */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radius scale — small for precision, medium for fields, larger for surfaces & stations */
+  --radius-xs: 6px;      /* fine details: marks, code, tiny tags */
+  --radius-sm: 10px;     /* badges, small buttons, option rows, search inside popover */
+  --radius-md: 14px;     /* inputs, selects, buttons, popovers, callouts */
+  --radius-lg: 22px;     /* cards, panels, graph shell, list panels */
+  --radius-station: 28px;/* project stations, project hero, home search panel */
+  --radius-xl: 34px;     /* floating topbar islands */
+  --radius-pill: 999px;  /* navigation, segmented switches, primary search field, chips */
+
+  /* Elevation */
+  --shadow-sm: 0 4px 14px rgba(36, 33, 29, .05);
+  --shadow-md: 0 14px 34px rgba(36, 33, 29, .10);
+  --shadow-pop: 0 18px 44px rgba(36, 33, 29, .16);
+  --shadow-bar: 0 6px 22px rgba(36, 33, 29, .08);
+
+  /* Motion (short, consistent; no looping) */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+
+  /* Focus & layers */
+  --focus-ring: 2px solid var(--accent-primary);
+  --focus-offset: 3px;
+  --z-sticky: 50;
+  --z-dropdown: 70;
+  --z-drawer: 80;
+  --z-skip: 100;
+
+  /* Layout offsets */
+  --topbar-h: 76px;
+  --anchor-offset: 108px;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #191815;
+  --bg-surface: #22201c;
+  --bg-raised: #2b2823;
+  --bg-subtle: #332f29;
+  --bg-inset: #3a352e;
+  --border-hairline: #3b3730;
+  --border-strong: #524c42;
+  --text-primary: #ede8df;
+  --text-secondary: #cdc5b8;
+  --text-muted: #a69e91;
+  --accent-primary: #d9825b;
+  --accent-primary-hover: #e89a77;
+  --accent-primary-soft: #3a2a21;
+  --accent-ink: #1b140f;
+  --accent-secondary: #68b0ab;
+  --accent-secondary-soft: #1f3331;
+}

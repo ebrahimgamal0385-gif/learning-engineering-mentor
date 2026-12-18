@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+
+# Test outputs (regenerated locally and in CI)
+tests/_generated_site/
+tests/_generated_empty_site/
+tests/results.json
+tests/browser-results.json
+
+# Local / internal material (not part of the public package)
+archive/
+docs/prompts/
+docs/reports/
+docs/phase-03-visual-prototype/
+docs/phase-03.1-experience-refinement/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs / temp
+*.log
+*.tmp
+~$*

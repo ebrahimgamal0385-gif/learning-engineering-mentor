@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>المكتبة المركزية — موسوعة المعرفة الهندسية</title>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="library">
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى الرئيسي</a>
+  <div id="synthetic-banner" class="synthetic-banner"></div>
+  <header class="topbar" id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <nav class="breadcrumbs" id="breadcrumbs" aria-label="مسار التنقل"></nav>
+
+    <section class="page-header">
+      <h1>المكتبة المركزية (المعرفة القابلة لإعادة الاستخدام)</h1>
+      <p class="reading-measure">معرفة هندسية معمّمة من مشاريع مختلفة، مفصولة عن تفاصيل المشروع الواحد، ومعاها المشروع المصدر وسبب التعميم وقيود إعادة الاستخدام. العناصر غير المعتمدة بتظهر كمرشحات ترقية في قسم مستقل ومميز، ومش بتتعتمد تلقائيًا.</p>
+      <div id="lib-copy-wrap">
+        <p id="lib-copy-status" role="status" aria-live="polite" class="small muted" style="margin:0;"></p>
+      </div>
+    </section>
+
+    <div class="schematic-note" role="note">
+      <span data-icon="info"></span>
+      <div><strong>تنظيم المكتبة:</strong> المجالات ← شكل المحتوى ← <strong>المعرفة المعتمدة</strong> مفصولة عن <strong>مرشحات الترقية</strong> ← العلاقات والمواضيع القريبة ← قيود إعادة الاستخدام والمصدر. اختيار مشروع من القائمة يوضح الفرق بين المعرفة العامة المرتبطة به ومعرفته الخاصة في صفحة المشروع.</div>
+    </div>
+
+    <div class="library-scope-row">
+      <span class="scope-label" id="library-scope-label">ارتباط المكتبة بمشروع</span>
+      <div id="library-scope-mount"></div>
+    </div>
+    <p id="library-scope-note" class="small muted" style="margin:-8px 0 var(--space-5);line-height:1.85;max-width:78ch;"></p>
+
+    <h2 style="font-size:var(--text-base);margin-bottom:8px;">المجالات المعرفية</h2>
+    <div class="domain-grid" id="library-domain-grid" role="group" aria-label="تصفية حسب المجال"></div>
+
+    <section aria-labelledby="library-forms-heading" style="margin-bottom:var(--space-6);">
+      <h2 id="library-forms-heading" style="font-size:var(--text-base);margin-bottom:8px;">شكل المحتوى</h2>
+      <div id="library-forms"></div>
+    </section>
+
+    <div id="library-sections">
+      <section class="library-section is-approved" aria-labelledby="lib-approved-heading">
+        <div class="library-section-head">
+          <h2 id="lib-approved-heading"><span data-icon="shield"></span>المعرفة المعتمدة في المكتبة المركزية</h2>
+          <span class="section-kicker" id="library-approved-count"></span>
+        </div>
+        <p class="section-kicker" style="margin-bottom:var(--space-3);">عناصر تمت مراجعة أدلتها واعتمادها للترقية إلى المكتبة المركزية — دي المعرفة العامة المستقرة.</p>
+        <div id="library-approved"></div>
+      </section>
+
+      <section class="library-section is-candidates" aria-labelledby="lib-candidates-heading">
+        <div class="library-section-head">
+          <h2 id="lib-candidates-heading"><span data-icon="flask"></span>مرشحات الترقية — تنتظر الاعتماد</h2>
+          <span class="section-kicker" id="library-candidates-count"></span>
+        </div>
+        <p class="section-kicker" style="margin-bottom:var(--space-3);">عناصر مقترحة للترقية من مشروع لمكتبة مركزية، لكنها لسه محتاجة مراجعة أدلة واعتماد صريح. مش بتتحوّل لمعرفة معتمدة تلقائيًا، وتقدر تنسخ طلب اعتماد الترقية للوكيل.</p>
+        <div id="library-candidates"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/data/encyclopedia-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/select.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

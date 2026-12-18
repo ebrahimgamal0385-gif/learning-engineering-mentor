@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.4.0",
+  "id": "aw:{{projectSlug}}:{{key}}",
+  "kind": "agent_workflow",
+  "kindLabel": "سير عمل الوكيل",
+  "projectSlug": "{{projectSlug}}",
+  "domainIds": ["agents"],
+  "confidence": "observed",
+  "title": "{{title}}",
+  "summary": "نمط أو قيد في سير عمل الـ Agent وتأثيره القابل للرصد.",
+  "workflowStage": "المرحلة داخل سير عمل الـ Agent (مثل: Capture / Validation / Refactoring).",
+  "patternOrFailure": "النمط الناجح أو الخطأ المتكرر الذي ظهر.",
+  "guardrailOrPrompt": "القيد أو التوجيه الذي ضبط السلوك.",
+  "observableImpact": "الأثر الملاحظ على جودة المخرجات أو تقليل الأخطاء.",
+  "evidence": [],
+  "link": "project.html?project={{projectSlug}}#decisions",
+  "updated_at": "{{timestamp}}",
+  "revision": 1
+}

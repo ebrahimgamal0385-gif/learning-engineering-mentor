@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.4.0",
+  "id": "central:{{key}}",
+  "title": "{{title}}",
+  "domainIds": ["architecture"],
+  "sourceProject": "{{projectSlug}}",
+  "sourceProjectName": "{{projectSlug}}",
+  "category": "engineering",
+  "confidence": "needs-review",
+  "reviewStatus": "needs-review",
+  "summary": "ملخص المعرفة المعممة القابلة لإعادة الاستخدام.",
+  "reuseRationale": "متى ولماذا تصلح لإعادة الاستخدام في مشاريع أخرى.",
+  "reuseRestrictions": "اذكر المصدر وراجع السياق الأصلي قبل الاعتماد.",
+  "evidence": [],
+  "approvedBy": null,
+  "approvedAt": null,
+  "link": "project.html?project={{projectSlug}}",
+  "updated_at": "{{timestamp}}",
+  "revision": 1
+}

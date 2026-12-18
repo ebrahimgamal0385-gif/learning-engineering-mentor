@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://les.local/schemas/config.schema.json",
+  "title": "Learning Home System Config",
+  "type": "object",
+  "required": ["schema_version", "learning_home", "language", "domains", "created_at", "updated_at"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^0\\.4\\." },
+    "learning_home": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "enum": ["ar-EG"] },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "label": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "site_output_dir": { "type": "string" },
+    "lock_timeout_seconds": { "type": "number", "minimum": 1 },
+    "stale_lock_seconds": { "type": "number", "minimum": 5 },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}

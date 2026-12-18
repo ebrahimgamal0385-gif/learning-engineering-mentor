@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>موسوعة المعرفة الهندسية — المدخل العام</title>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى الرئيسي</a>
+  <div id="synthetic-banner" class="synthetic-banner"></div>
+  <header class="topbar" id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="home-intro" aria-labelledby="home-title">
+      <div class="home-intro-copy">
+        <span class="home-kicker"><span data-icon="route"></span> Learning Home · مدخل الموسوعة</span>
+        <h1 id="home-title">المعرفة بتاخد شكل رحلة.</h1>
+        <p>مساحة مترابطة بتحوّل الخبرة الناتجة عن المشاريع والعمل مع <bdi class="ltr-inline">AI Agents</bdi> إلى مفاهيم ودروس وقرارات يمكن فهمها واسترجاعها وإعادة استخدامها — من غير ما تتوه بين المشاريع أو تتلخبط بين المعرفة العامة ومعرفة المشروع.</p>
+        <ul class="home-points">
+          <li><span data-icon="route"></span><span>رحلة مشاريع محفوظة الترتيب، وكل محطة بتحمل سياق المشروع معاها في كل الصفحات.</span></li>
+          <li><span data-icon="library"></span><span>فصل واضح بين معرفة المشروع الخاصة والمكتبة المركزية المعتمدة، ومرشحات الترقية ليها قسم مستقل.</span></li>
+          <li><span data-icon="learning"></span><span>سجل تعلّم صادق بيفرّق بين خطة المتطلبات والحالة الحالية والتاريخ الموثق.</span></li>
+        </ul>
+      </div>
+
+      <form class="home-search" id="home-search-form" role="search" aria-label="بحث شامل في الموسوعة">
+        <label for="home-search-q">ابدأ بسؤال أو مصطلح</label>
+        <div class="search-row">
+          <div class="search-field">
+            <span data-icon="search"></span>
+            <input type="search" id="home-search-q" class="input input-search" placeholder="مثال: API security أو Web Workers" aria-label="كلمة البحث" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary btn-pill">ابحث</button>
+        </div>
+        <div class="home-search-meta">
+          <div class="scope-row">
+            <span class="scope-label" id="home-scope-label">نطاق البحث</span>
+            <div id="home-search-scope-mount" style="flex:1 1 auto;min-width:0;"></div>
+          </div>
+        </div>
+        <div class="quick-queries" role="group" aria-label="بحث سريع">
+          <span class="qq-label">جرّب:</span>
+          <button type="button" data-q="API">API</button>
+          <button type="button" data-q="قرار">قرار</button>
+          <button type="button" data-q="مفهوم">مفهوم</button>
+          <button type="button" data-q="درس">درس</button>
+        </div>
+        <div class="support-links">
+          <a href="library.html">تصفح المكتبة المركزية</a>
+          <a href="learning-log.html">أكمل من سجل تعلمي</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="route-section" aria-labelledby="projects-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="projects-heading">رحلة المشاريع</h2>
+          <p>المسار يوضح ترتيب الانضمام للموسوعة، وامتلاء الخط مؤشر للتمرير فقط. المشروع المتوقف بيعرض «أين توقفنا» بدل ما يختفي.</p>
+        </div>
+        <div class="route-tools">
+          <div class="route-search-wrap">
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <input class="input input-search" id="project-route-search" type="search" placeholder="ابحث في المشاريع" aria-label="ابحث في المشاريع" style="min-height:42px;" autocomplete="off">
+            </div>
+          </div>
+          <div id="route-sort-mount"></div>
+          <div class="segmented view-toggle" role="group" aria-label="طريقة عرض المشاريع">
+            <button type="button" id="route-map-btn" aria-pressed="true"><span data-icon="route"></span>المسار</button>
+            <button type="button" id="route-list-btn" aria-pressed="false"><span data-icon="list"></span>قائمة مختصرة</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="route-result-count" class="small muted" role="status" aria-live="polite" style="margin:0 0 10px;"></p>
+      <div id="route-quickjump" class="quickjump" aria-label="انتقال سريع بين المحطات" hidden></div>
+      <div id="project-route-empty" hidden></div>
+
+      <div class="route-map" id="route-map">
+        <div class="route-wrap" id="route-wrap">
+          <svg class="route-path-svg" id="route-path-svg" aria-hidden="true" focusable="false">
+            <path class="route-path-base"></path>
+            <path class="route-path-fill"></path>
+          </svg>
+          <ol class="route-list" id="projects-list"></ol>
+        </div>
+      </div>
+      <ul class="route-list-view" id="projects-list-view" hidden></ul>
+    </section>
+
+    <section class="explore-more" aria-label="استكشاف المزيد">
+      <article class="explore-card">
+        <span class="explore-icon" data-icon="library"></span>
+        <h2>المكتبة المركزية</h2>
+        <p>معرفة هندسية معمّمة ومفصولة عن تفاصيل المشروع الواحد بعد التحقق من أدلتها، مع إبقاء رابط المصدر الأصلي وقيود إعادة الاستخدام. مرشحات الترقية ليها قسم منفصل ومميز.</p>
+        <a class="btn btn-sm btn-pill" href="library.html">استعراض المكتبة المركزية</a>
+      </article>
+      <article class="explore-card is-learning">
+        <span class="explore-icon" data-icon="learning"></span>
+        <h2>سجل التعلّم الشخصي</h2>
+        <p>«أكمل من هنا» و«رحلة فهمك» و«استكشف مفاهيمك» — مع فصل خطة المتطلبات عن الحالة الحالية عن التاريخ الموثق، ومن غير اختلاق أحداث من الحالة الحالية.</p>
+        <a class="btn btn-sm btn-pill" href="learning-log.html">فتح سجل التعلّم</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/data/encyclopedia-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/select.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

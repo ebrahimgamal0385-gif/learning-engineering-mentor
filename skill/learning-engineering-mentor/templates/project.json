@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.4.0",
+  "id": "proj:{{slug}}",
+  "slug": "{{slug}}",
+  "name": "{{name}}",
+  "tagline": "وصف مختصر للمشروع",
+  "status": "active",
+  "joinedAt": "{{date}}",
+  "updated_at": "{{timestamp}}",
+  "color": null,
+  "domainIds": ["architecture"],
+  "summary": "ملخص المشكلة والهدف الهندسي من المشروع.",
+  "stack": [],
+  "handover": null,
+  "revision": 1
+}

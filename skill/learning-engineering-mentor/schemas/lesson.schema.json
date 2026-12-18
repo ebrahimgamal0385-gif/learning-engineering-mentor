@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://les.local/schemas/lesson.schema.json",
+  "title": "Lesson Record",
+  "description": "Note: learningStatus MUST NOT be stored here; learning-progress.json is the single source of truth.",
+  "type": "object",
+  "required": ["schema_version", "id", "slug", "projectSlug", "domainIds", "title", "summary", "confidence", "whyItMatters", "updated_at"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^0\\.4\\." },
+    "id": { "type": "string", "pattern": "^lesson:[a-z0-9-]+:[a-z0-9-]+$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "projectSlug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "domainIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "title": { "type": "string", "minLength": 1 },
+    "englishTerm": { "type": "string" },
+    "summary": { "type": "string", "minLength": 1 },
+    "confidence": { "type": "string", "enum": ["verified", "observed", "inferred", "proposed", "needs-review", "missing"] },
+    "whyItMatters": { "type": "string", "minLength": 1 },
+    "flow": { "type": "array", "items": { "type": "object", "required": ["label"], "properties": { "label": { "type": "string" }, "sub": { "type": "string" }, "tone": { "type": "string" } } } },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "type": { "type": "string" },
+          "required": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "quickView": { "type": "object" },
+    "practicalView": { "type": "object" },
+    "deepView": { "type": "object" },
+    "comparison": { "type": "object" },
+    "reflection": { "type": "object" },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "ref"],
+        "properties": {
+          "type": { "type": "string", "enum": ["source-file", "official-documentation", "user-statement", "test-output"] },
+          "ref": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "updated_at": { "type": "string" },
+    "revision": { "type": "integer", "minimum": 1 }
+  }
+}

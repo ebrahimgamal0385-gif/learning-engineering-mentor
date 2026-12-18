@@ -1,0 +1,53 @@
+name: Bug report
+description: الإبلاغ عن خطأ قابل لإعادة الإنتاج
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكرًا لإبلاغك! **لا تضع أسرارًا أو مفاتيح أو بيانات شخصية** في التقرير. للثغرات الأمنية استخدم تبويب Security ← Report a vulnerability.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: وصف المشكلة
+      description: إيه اللي حصل بالظبط وإيه اللي كنت متوقعه؟
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: خطوات إعادة الإنتاج
+      description: الأوامر أو الملفات المطلوبة لإعادة إنتاج المشكلة.
+      placeholder: |
+        1. python skill/learning-engineering-mentor/scripts/les.py ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: الإصدار / Commit
+      placeholder: "0.5.1 أو SHA"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: البيئة
+      placeholder: "Windows 11 / Ubuntu 24.04 — Python 3.12 — Node 24 — Chrome ..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: مخرجات أو لوجات (بدون أسرار)
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: تأكيدات
+      options:
+        - label: أزلت أي أسرار أو بيانات شخصية من التقرير
+          required: true
+        - label: راجعت أن المشكلة ليست ثغرة أمنية (لو ثغرة استخدم Security ← Report a vulnerability)
+          required: true
