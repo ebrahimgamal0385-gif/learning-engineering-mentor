@@ -151,17 +151,18 @@
     return (out || "م").toUpperCase();
   }
   function projectStats(slug) {
-    var lessons = 0, concepts = 0, decisions = 0, needsReview = 0, inProgress = 0, planned = 0;
+    var lessons = 0, concepts = 0, decisions = 0, notes = 0, needsReview = 0, inProgress = 0, planned = 0;
     ((DATA && DATA.lessons) || []).forEach(function (l) { if (l.projectSlug === slug) lessons++; });
     ((DATA && DATA.concepts) || []).forEach(function (c) { if (c.projectSlug === slug) concepts++; });
     ((DATA && DATA.decisions) || []).forEach(function (d) { if (d.projectSlug === slug) decisions++; });
+    ((DATA && DATA.projectNotes) || []).forEach(function (n) { if (n.projectSlug === slug) notes++; });
     ((DATA && DATA.learningProgress) || []).forEach(function (lp) {
       if (lp.projectSlug !== slug) return;
       if (lp.status === "needs-review") needsReview++;
       else if (lp.status === "introduced" || lp.status === "observed" || lp.status === "practiced") inProgress++;
       else if (lp.status === "not-started") planned++;
     });
-    return { lessons: lessons, concepts: concepts, decisions: decisions, needsReview: needsReview, inProgress: inProgress, planned: planned, total: lessons + concepts + decisions };
+    return { lessons: lessons, concepts: concepts, decisions: decisions, notes: notes, needsReview: needsReview, inProgress: inProgress, planned: planned, total: lessons + concepts + decisions + notes };
   }
   function domainLabel(id) {
     var d = (DATA.domains || []).find(function (x) { return x.id === id; });

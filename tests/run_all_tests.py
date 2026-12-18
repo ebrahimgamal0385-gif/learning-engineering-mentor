@@ -415,6 +415,60 @@ def run_tests() -> int:
         v6 = les.validate_home(bad6)
         record("security: javascript: link rejected", not v6["ok"])
 
+        # 4g. Encoding corruption (4+ '?' or U+FFFD) rejected in committed records
+        bad7 = tmp_path / "bad_encoding"
+        shutil.copytree(home, bad7)
+        enc_note_p = bad7 / "projects/inventory-api/notes/ps-race.json"
+        enc_note = les.read_json(enc_note_p)
+        enc_note["summary"] = "???? ??????? ?????? ?????? ???????."
+        les.atomic_write_json(enc_note_p, enc_note)
+        v7 = les.validate_home(bad7)
+        record("validation: '????' mojibake in record rejected",
+               not v7["ok"] and any("suspicious text corruption" in e for e in v7["errors"]), str(v7.get("errors")))
+
+        bad8 = tmp_path / "bad_replacement_char"
+        shutil.copytree(home, bad8)
+        enc_lesson_p = bad8 / "projects/inventory-api/lessons/optimistic-lock.json"
+        enc_lesson = les.read_json(enc_lesson_p)
+        enc_lesson["whyItMatters"] = "تحديث الرصيد \ufffd بدون فحص الإصدار."
+        les.atomic_write_json(enc_lesson_p, enc_lesson)
+        v8 = les.validate_home(bad8)
+        record("validation: U+FFFD replacement char in record rejected",
+               not v8["ok"] and any("suspicious text corruption" in e for e in v8["errors"]), str(v8.get("errors")))
+
+        ok_notation = "الخطأ كان ? أو ?? في ترميز النقلة, وليس نصًا تالفًا."
+        notation_kind, notation_errs = les.validate_single_record({
+            "schema_version": "0.4.0",
+            "id": "ps:inventory-api:notation-ok",
+            "kind": "problem_solution",
+            "kindLabel": "مشكلة وحل",
+            "projectSlug": "inventory-api",
+            "domainIds": ["tooling"],
+            "confidence": "observed",
+            "title": "تدوين شطرنجي سليم",
+            "summary": ok_notation,
+        }, "notation_ok.json", known_projects={"inventory-api"})
+        record("validation: single/double '?' chess notation still accepted", not notation_errs, str(notation_errs))
+
+        bad_draft_enc = home / "inbox/needs-review/drafts/ps_inventory-api_mojibake.json"
+        les.atomic_write_json(bad_draft_enc, {
+            "schema_version": "0.4.0",
+            "id": "ps:inventory-api:mojibake",
+            "kind": "problem_solution",
+            "kindLabel": "مشكلة وحل",
+            "projectSlug": "inventory-api",
+            "domainIds": ["tooling"],
+            "confidence": "observed",
+            "title": "مسودة تالفة",
+            "summary": "??? ????? ????????",
+        })
+        val_draft_enc = les.validate_home(home)
+        draft_enc_entry = [d for d in val_draft_enc["drafts"] if d["file"].endswith("ps_inventory-api_mojibake.json")]
+        record("validation: corrupted draft surfaced as invalid",
+               len(draft_enc_entry) == 1 and not draft_enc_entry[0]["ok"] and any("suspicious text corruption" in e for e in draft_enc_entry[0]["errors"]),
+               str(draft_enc_entry))
+        bad_draft_enc.unlink()
+
         # 5. Path traversal rejection
         trav_ok = False
         try:

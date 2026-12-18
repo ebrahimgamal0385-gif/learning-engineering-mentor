@@ -114,6 +114,27 @@ try {
     const empOk = await page.eval(`document.documentElement.scrollWidth - window.innerWidth <= 1 && document.getElementById('main-content').innerText.trim().length > 20`);
     record(`04.1-D: empty-library site ${ef}${eq} renders safely`, empOk && page.state.errors.length === 0, page.state.errors);
   }
+
+  /* 6. Project summary counts (notes + total) and paused explanation, with Arabic text intact */
+  await page.goto(url(SITE, "project.html", "?project=edge-cache-worker"));
+  await sleep(80);
+  const pausedInfo = await page.eval(`(function(){
+    var txt = document.getElementById('main-content').innerText;
+    var facts = document.querySelector('.project-facts') ? document.querySelector('.project-facts').innerText : '';
+    var stats = (window.LES_UI && window.LES_UI.projectStats) ? window.LES_UI.projectStats('edge-cache-worker') : null;
+    return {
+      stats: stats,
+      factsHasNotes: facts.indexOf('ملاحظات') !== -1,
+      factsHasTotal: facts.indexOf('إجمالي المعرفة') !== -1,
+      pausedNote: txt.indexOf('متوقف مؤقتًا') !== -1 && txt.indexOf('paused') !== -1,
+      hasMojibake: /\\?{4,}/.test(txt) || txt.indexOf('\\uFFFD') !== -1,
+      hasArabic: /[\\u0600-\\u06FF]/.test(txt)
+    };
+  })()`);
+  record("project summary: notes + total counts shown for paused project with explanation",
+    pausedInfo.stats && pausedInfo.stats.notes > 0 && pausedInfo.stats.total === (pausedInfo.stats.lessons + pausedInfo.stats.concepts + pausedInfo.stats.decisions + pausedInfo.stats.notes) &&
+    pausedInfo.factsHasNotes && pausedInfo.factsHasTotal && pausedInfo.pausedNote && !pausedInfo.hasMojibake && pausedInfo.hasArabic,
+    pausedInfo);
 } finally {
   await browser.close();
 }

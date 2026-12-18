@@ -33,10 +33,10 @@ jobs:
         with:
           chrome-version: stable
 
-      - name: Python tests (40 checks)
+      - name: Python tests
         run: python tests/run_all_tests.py
 
-      - name: Browser tests over file:// (36 checks)
+      - name: Browser tests over file://
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: node tests/verify_site_browser.mjs

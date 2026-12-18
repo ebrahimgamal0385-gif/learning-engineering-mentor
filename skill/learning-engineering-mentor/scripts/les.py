@@ -61,6 +61,29 @@ SLUG_RE = re.compile(r"^[a-z0-9-]+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 UNSAFE_URL_RE = re.compile(r"^\s*(javascript|data|vbscript):", re.IGNORECASE)
+# Mojibake markers: 4+ ASCII question marks in a row (e.g. "????") or the Unicode
+# replacement character (U+FFFD). Real chess notation uses single '?'/'??' at most.
+CORRUPTION_RE = re.compile(r"\?{4,}|\ufffd")
+
+
+def find_text_corruption(value: Any, path: str = "") -> list[str]:
+    """Return dotted paths of strings containing mojibake markers (4+ '?' or U+FFFD)."""
+    hits: list[str] = []
+    if isinstance(value, str):
+        if CORRUPTION_RE.search(value):
+            hits.append(path or "<root>")
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            hits.extend(find_text_corruption(v, f"{path}.{k}" if path else str(k)))
+    elif isinstance(value, list):
+        for i, v in enumerate(value):
+            hits.extend(find_text_corruption(v, f"{path}[{i}]"))
+    return hits
+
+
+def check_text_corruption(rec: Any, rel: str, errors: list[str]) -> None:
+    for hit in find_text_corruption(rec):
+        errors.append(f"{rel}: suspicious text corruption at '{hit}' (4+ '?' or U+FFFD); re-enter the text as real UTF-8")
 
 FORBIDDEN_FILENAMES = re.compile(r"^(\.env(\..+)?|.*\.(key|pem|p12|pfx))$", re.IGNORECASE)
 
@@ -415,6 +438,7 @@ def validate_home(home: Path) -> dict[str, Any]:
             except Exception as e:
                 errors.append(f"projects/{slug}/project.json: invalid JSON ({e})")
                 continue
+            check_text_corruption(p, f"projects/{slug}/project.json", errors)
             for req in ("schema_version", "id", "slug", "name", "tagline", "status", "domainIds", "summary", "updated_at"):
                 if req not in p or p[req] in (None, ""):
                     errors.append(f"projects/{slug}/project.json: missing '{req}'")
@@ -443,6 +467,7 @@ def validate_home(home: Path) -> dict[str, Any]:
                     for req in ("schema_version", "id", "slug", "projectSlug", "domainIds", "title", "summary", "confidence", "whyItMatters", "updated_at"):
                         if req not in l or l[req] in (None, "") or (req == "domainIds" and not l[req]):
                             errors.append(f"{rel}: missing '{req}'")
+                    check_text_corruption(l, rel, errors)
                     if "learningStatus" in l or "learningStatusLabel" in l:
                         errors.append(f"{rel}: learningStatus MUST NOT be stored inside lesson (use learning-progress.json)")
                     if l.get("confidence") not in VALID_CONFIDENCE:
@@ -468,6 +493,7 @@ def validate_home(home: Path) -> dict[str, Any]:
                     for req in ("schema_version", "id", "slug", "kind", "projectSlug", "domainIds", "title", "confidence", "roleInProject", "definition", "updated_at"):
                         if req not in c or c[req] in (None, "") or (req == "domainIds" and not c[req]):
                             errors.append(f"{rel}: missing '{req}'")
+                    check_text_corruption(c, rel, errors)
                     if "learningStatus" in c or "learningStatusLabel" in c:
                         errors.append(f"{rel}: learningStatus MUST NOT be stored inside concept (use learning-progress.json)")
                     if c.get("confidence") not in VALID_CONFIDENCE:
@@ -493,6 +519,7 @@ def validate_home(home: Path) -> dict[str, Any]:
                     for req in ("schema_version", "id", "projectSlug", "domainIds", "title", "status", "confidence", "reversible", "context", "chosenOption", "rationale", "updated_at"):
                         if req not in d or d[req] is None or (isinstance(d[req], str) and not d[req].strip()) or (req == "domainIds" and not d[req]):
                             errors.append(f"{rel}: missing '{req}'")
+                    check_text_corruption(d, rel, errors)
                     if d.get("status") not in VALID_DECISION_STATUS:
                         errors.append(f"{rel}: invalid decision status '{d.get('status')}'")
                     if d.get("confidence") not in VALID_CONFIDENCE:
@@ -520,6 +547,7 @@ def validate_home(home: Path) -> dict[str, Any]:
                     for req in ("schema_version", "id", "kind", "kindLabel", "projectSlug", "domainIds", "confidence", "title", "summary", "updated_at"):
                         if req not in n or n[req] in (None, "") or (req == "domainIds" and not n[req]):
                             errors.append(f"{rel}: missing '{req}'")
+                    check_text_corruption(n, rel, errors)
                     _validate_note_details(n, rel, errors, warnings)
                     if n.get("confidence") not in VALID_CONFIDENCE:
                         errors.append(f"{rel}: invalid confidence '{n.get('confidence')}'")
@@ -536,6 +564,7 @@ def validate_home(home: Path) -> dict[str, Any]:
                 rel = str(gf.relative_to(home_res))
                 try:
                     g = read_json(gf)
+                    check_text_corruption(g, rel, errors)
                     for node in g.get("nodes", []):
                         _check_safe_link(node.get("link"), f"{rel} node {node.get('id')}", errors)
                     graphs[slug] = g
@@ -555,6 +584,7 @@ def validate_home(home: Path) -> dict[str, Any]:
             for req in ("schema_version", "id", "title", "domainIds", "sourceProject", "sourceProjectName", "category", "confidence", "reviewStatus", "summary", "reuseRationale", "link", "updated_at"):
                 if req not in item or item[req] in (None, "") or (req == "domainIds" and not item[req]):
                     errors.append(f"{rel}: missing '{req}'")
+            check_text_corruption(item, rel, errors)
             _validate_central_governance(item, rel, errors, known_projects=set(projects.keys()))
             _check_safe_link(item.get("link"), rel, errors)
             if item.get("id"):
@@ -573,6 +603,7 @@ def validate_home(home: Path) -> dict[str, Any]:
         seen_pairs: set[tuple[str, str]] = set()
         for idx, lp in enumerate(lp_records):
             ctx = f"learning-progress[{idx}] ({lp.get('id', '?')})"
+            check_text_corruption(lp, ctx, errors)
             for req in ("schema_version", "id", "conceptId", "title", "projectSlug", "domainIds", "status", "history", "updated_at"):
                 if req not in lp or lp[req] is None or (isinstance(lp[req], str) and not lp[req].strip()):
                     errors.append(f"{ctx}: missing '{req}'")
@@ -889,6 +920,7 @@ def validate_single_record(rec: Any, rel: str, known_projects: set[str] | None =
     errors: list[str] = []
     if not isinstance(rec, dict):
         return "unknown", [f"{rel}: record must be a JSON object"]
+    check_text_corruption(rec, rel, errors)
 
     rid = str(rec.get("id", ""))
     if "nodes" in rec and "edges" in rec:

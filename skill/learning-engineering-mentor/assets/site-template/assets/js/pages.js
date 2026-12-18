@@ -518,7 +518,8 @@
       '<aside class="project-hero-side" aria-label="تبديل المشروع ومعلومات سريعة">' +
         '<div class="project-switch"><span class="switch-label" id="project-switch-label">تبديل المشروع مع الحفاظ على السياق</span><div id="project-switch-mount"></div></div>' +
         '<dl class="project-facts">' +
-          "<div><dt>المعرفة الموثقة</dt><dd>" + stats.lessons + " دروس · " + stats.concepts + " مفاهيم · " + stats.decisions + " قرارات</dd></div>" +
+          "<div><dt>المعرفة الموثقة</dt><dd>" + stats.lessons + " دروس · " + stats.concepts + " مفاهيم · " + stats.decisions + " قرارات · " + stats.notes + " ملاحظات</dd></div>" +
+          "<div><dt>إجمالي المعرفة</dt><dd>" + stats.total + " عنصرًا</dd></div>" +
           "<div><dt>خريطة المعرفة</dt><dd>" + (hasMap ? "متاحة لهذا المشروع" : "غير موثقة بعد") + "</dd></div>" +
           '<div><dt>التقنيات</dt><dd><bdi class="ltr-inline">' + esc((proj.stack || []).join(" · ") || "غير مسجلة") + "</bdi></dd></div>" +
         "</dl>" +
@@ -626,9 +627,10 @@
         "</div>";
       }
       html += '<h2 class="tab-heading">ملخص المشروع</h2>' +
-        '<p class="tab-lead">أرقام مشتقة من السجلات المرتبطة بالمشروع (دروس، مفاهيم، قرارات، عناصر تعلّم) — مش درجة إتقان ولا نسبة اكتمال.</p>' +
+        '<p class="tab-lead">أرقام مشتقة من السجلات المرتبطة بالمشروع (دروس، مفاهيم، قرارات، ملاحظات، عناصر تعلّم) — مش درجة إتقان ولا نسبة اكتمال.</p>' +
+        (proj.status === "paused" ? '<div class="callout callout-warning" role="note">' + icon("pause") + "<span><strong>المشروع متوقف مؤقتًا (paused):</strong> الأرقام أعلاه تلخص معرفة محفوظة، لا تعني أن العمل الجاري مكتمل أو أن المشروع مغلق.</span></div>" : "") +
         '<div class="mini-stats">' +
-          statCard(stats.lessons, "دروس موثقة") + statCard(stats.concepts, "مفاهيم وتقنيات") + statCard(stats.decisions, "قرارات هندسية") +
+          statCard(stats.lessons, "دروس موثقة") + statCard(stats.concepts, "مفاهيم وتقنيات") + statCard(stats.decisions, "قرارات هندسية") + statCard(stats.notes, "ملاحظات إضافية") +
           statCard(stats.needsReview, "تحتاج مراجعة") + statCard(stats.inProgress, "قيد التقدم") + statCard(stats.planned, "مخطط لها") +
         "</div>" +
         '<div class="btn-row" style="margin-block:var(--space-5);">' +
